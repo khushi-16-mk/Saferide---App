@@ -448,12 +448,11 @@ class MatchResultsScreen extends StatelessWidget {
 
                     const SizedBox(height: 10),
 
-                    const Text('2 passengers'),
+                    Text('$passengers passengers'),
 
-                    const SizedBox(height: 10),
+                        const SizedBox(height: 10),
 
-                    const Text('Estimated fare: ₹180/person'),
-
+                        const Text('Estimated fare: ₹180/person'),
                     const SizedBox(height: 15),
 
                     ElevatedButton(
