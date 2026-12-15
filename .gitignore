@@ -1,0 +1,40 @@
+
+# Flutter and Dart
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+coverage/
+
+# Flutter obfuscation
+app.*.symbols
+app.*.map.json
+
+# Android build files
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# IDE files
+.idea/
+.vscode/
+
+# Widget preview
+.widget_preview/
+
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Android signing credentials
+android/key.properties
+*.jks
+*.keystore
+# Android signing credentials
+android/key.properties
+*.jks
+*.keystore
