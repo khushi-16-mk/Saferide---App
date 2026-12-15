@@ -452,7 +452,9 @@ class MatchResultsScreen extends StatelessWidget {
 
                         const SizedBox(height: 10),
 
-                        const Text('Estimated fare: ₹180/person'),
+                        Text(
+                        'Estimated fare: ₹${(360 / passengers).round()}/person',
+                    ),
                     const SizedBox(height: 15),
 
                     ElevatedButton(
@@ -619,28 +621,25 @@ class RideDetailsScreen extends StatelessWidget {
 
                     const SizedBox(height: 15),
 
-                    const Row(
-                      children: [
-                        Icon(Icons.people_alt),
-
-                        SizedBox(width: 10),
-
-                        Text('2 passengers already in this ride'),
-                      ],
-                    ),
+                   Row(
+                        children: [
+                                     const Icon(Icons.people_alt),
+                                      const SizedBox(width: 10),
+                                        Text('$passengers passengers in this ride'),
+                                   ],
+                      ),
 
                     const SizedBox(height: 15),
 
-                    const Row(
-                      children: [
-                        Icon(Icons.currency_rupee),
-
-                        SizedBox(width: 10),
-
-                        Text('Estimated fare: ₹180/person'),
-                      ],
-                    ),
-
+                    Row(
+                         children: [
+                                    const Icon(Icons.currency_rupee),
+                                     const SizedBox(width: 10),
+                                      Text(
+                                            'Estimated fare: ₹${(360 / passengers).round()}/person',
+                                          ),
+                                  ],
+                       ),
                     const SizedBox(height: 15),
 
                     const Row(
