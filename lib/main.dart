@@ -383,6 +383,26 @@ class MatchResultsScreen extends StatelessWidget {
     required this.destination,
     required this.passengers,
   });
+  static const List<Map<String, dynamic>> rideGroups = [
+  {
+    'name': 'Ride Group 1',
+    'passengers': 2,
+    'totalFare': 360,
+    'availableSeats': 2,
+  },
+  {
+    'name': 'Ride Group 2',
+    'passengers': 1,
+    'totalFare': 450,
+    'availableSeats': 3,
+  },
+  {
+    'name': 'Ride Group 3',
+    'passengers': 3,
+    'totalFare': 540,
+    'availableSeats': 1,
+  },
+];
 
   @override
   Widget build(BuildContext context) {
@@ -394,7 +414,8 @@ class MatchResultsScreen extends StatelessWidget {
       body: Padding(
         padding: const EdgeInsets.all(20),
 
-        child: Column(
+        child: SingleChildScrollView(
+           child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
@@ -430,54 +451,62 @@ class MatchResultsScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-
-                    const Text(
-                      'Shared Ride Group',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-
-                    const SizedBox(height: 10),
-
-                    Text('$passengers passengers'),
-
-                        const SizedBox(height: 10),
-
-                        Text(
-                        'Estimated fare: ₹${(360 / passengers).round()}/person',
-                    ),
-                    const SizedBox(height: 15),
-
-                    ElevatedButton(
-                      onPressed: () {
-                         Navigator.push(
-                           context,
-                             MaterialPageRoute(
-                               builder: (context) => RideDetailsScreen(
-                                pickup: pickup,
-                                  destination: destination,
-                                    passengers: passengers,
-                                  ),
-                                 ),
-                               );
-                             },
-                               child: const Text('View Match'),
-                            ),
-                  ],
-                ),
-              ),
+           ...rideGroups
+             .where((ride) => ride['availableSeats'] >= passengers)
+               .map((ride) {
+  return Card(
+    margin: const EdgeInsets.only(bottom: 15),
+    child: Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            ride['name'],
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
             ),
-          ],
+          ),
+
+          const SizedBox(height: 10),
+
+          Text('${ride['passengers']} passengers already in this ride'),
+          const SizedBox(height: 8),
+
+          Text('${ride['availableSeats']} seats available'),
+
+          const SizedBox(height: 10),
+
+          Text(
+            'Estimated fare: ₹${(ride['totalFare'] / (ride['passengers'] + passengers)).round()}/person',
+          ),
+
+          const SizedBox(height: 15),
+
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => RideDetailsScreen(
+                    pickup: pickup,
+                    destination: destination,
+                    passengers: passengers,
+                  ),
+                ),
+              );
+            },
+            child: const Text('View Match'),
+          ),
+        ],
+      ),
+    ),
+  );
+  }),
+                    ],
         ),
+      ),
       ),
     );
   }
